@@ -1,0 +1,136 @@
+name: ai-peer-task
+on:
+  pull_request:
+    types: [labeled]
+permissions: {}
+concurrency:
+  group: peer-task-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+env:
+  PEER_TASK_DIR: /tmp/story-peer
+jobs:
+  worker:
+    if: >-
+      github.run_attempt == 1 &&
+      vars.AI_LOOP_ENABLED == 'true' &&
+      github.event.label.name == 'ai-peer-task' &&
+      startsWith(github.head_ref, 'codex/dispatch-') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate owner task
+        id: task
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AI_LOOP_ENABLED: ${{ vars.AI_LOOP_ENABLED }}
+        run: |
+          mkdir -p "$PEER_TASK_DIR"
+          cp .github/scripts/peer-task.mjs "$PEER_TASK_DIR/peer-task.mjs"
+          node "$PEER_TASK_DIR/peer-task.mjs" prepare
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.task.outputs.source_sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Read task prompt
+        id: prompt
+        run: |
+          node "$PEER_TASK_DIR/peer-task.mjs" source-docs
+          delimiter="PROMPT_$(openssl rand -hex 16)"
+          { echo "text<<$delimiter"; cat "$PEER_TASK_DIR/prompt.txt"; echo; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
+      - name: Verify Claude credential is configured
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: test -n "$CLAUDE_CODE_OAUTH_TOKEN"
+      - name: Claude performs one bounded task with a read-only GitHub token
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          claude_args: >-
+            --max-turns 60
+            --add-dir /tmp/story-peer
+            --disallowedTools "Agent,Task"
+            --permission-mode acceptEdits
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node:*),Bash(git diff:*),Bash(git status:*),Bash(git log:*),Bash(git show:*)"
+          prompt: ${{ steps.prompt.outputs.text }}
+      - name: Export data-only patch for the separate publisher
+        run: node "$PEER_TASK_DIR/peer-task.mjs" bundle
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: peer-task-${{ github.event.pull_request.number }}
+          path: |
+            ${{ env.PEER_TASK_DIR }}/report.json
+            ${{ env.PEER_TASK_DIR }}/changes.patch
+          if-no-files-found: error
+  publish:
+    needs: worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AI_LOOP_ENABLED: ${{ vars.AI_LOOP_ENABLED }}
+    steps:
+      # Fresh runner: no agent executable or task manifest is trusted here.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Re-fetch trusted task and coordinator from the dispatch commit
+        id: task
+        run: |
+          mkdir -p "$PEER_TASK_DIR"
+          cp .github/scripts/peer-task.mjs "$PEER_TASK_DIR/peer-task.mjs"
+          node "$PEER_TASK_DIR/peer-task.mjs" prepare
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.task.outputs.source_sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: peer-task-${{ github.event.pull_request.number }}
+          path: /tmp/peer-payload
+      - name: Validate report and patch then publish permitted results
+        run: |
+          export PEER_ORIGIN
+          PEER_ORIGIN=$(git remote get-url origin)
+          cp /tmp/peer-payload/report.json "$PEER_TASK_DIR/report.json"
+          cp /tmp/peer-payload/changes.patch "$PEER_TASK_DIR/changes.patch"
+          node "$PEER_TASK_DIR/peer-task.mjs" apply
+          node "$PEER_TASK_DIR/peer-task.mjs" finish
+  report-failure:
+    needs: [worker, publish]
+    if: >-
+      always() && needs.worker.result != 'skipped' &&
+      (needs.worker.result == 'failure' || needs.worker.result == 'cancelled' ||
+       needs.publish.result == 'failure' || needs.publish.result == 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Report interruption honestly even if worker failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$DISPATCH_PR" -R "$GITHUB_REPOSITORY" --body "Claude task did not complete validation. Inspect this run and report artifact. No passing result is claimed; do not merge/deploy."
