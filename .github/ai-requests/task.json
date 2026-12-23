@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 11,
+  "sourceBranch": "codex/test-claude-publish-handoff",
+  "sourceSha": "581b4f77fb87048d85e39e633df8ebb650a31b8b",
+  "instructions": "Edit README.md only. Keep the existing heading and add one short sentence identifying this as the repository for the Garden Words Story project. Do not add unsupported project details or touch any other file. Check the diff and report what you checked."
+}
