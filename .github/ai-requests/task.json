@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 5,
+  "sourceSha": "581b4f77fb87048d85e39e633df8ebb650a31b8b",
+  "sourceBranch": "codex/test-claude-implement",
+  "instructions": "Edit README.md only. Keep the existing heading and add one short paragraph stating that this is the repository for Garden Words Story. Do not add setup, gameplay, or release claims. Verify the README diff and report the results. Leave all other files untouched."
+}
