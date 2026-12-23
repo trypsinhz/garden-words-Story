@@ -1,0 +1,8 @@
+{
+  "mode": "review",
+  "issue": 7,
+  "sourceSha": "0cc8c8e946e315d3e698b07b2cbd997f6ff43514",
+  "sourceBranch": "codex/test-claude-review",
+  "instructions": "Review the target pull request at the pinned head commit. Verify that only README.md changed, the existing heading was kept, and the added sentence accurately identifies this repository without adding unsupported claims. Report PASS or evidence-backed FAIL. Do not edit any files.",
+  "pr": 6
+}
