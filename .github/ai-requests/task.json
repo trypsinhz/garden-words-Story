@@ -1,0 +1,8 @@
+{
+  "mode": "review",
+  "issue": 15,
+  "pr": 14,
+  "sourceBranch": "codex/episode-one-brief",
+  "sourceSha": "2279c328380ec69cd94b405b56ac5c2529607e96",
+  "instructions": "Review brief/episode-01/index.html read-only. Check continuity with the supplied original story facts: a lost child reads Garden, silver mist retreats, Flora wakes, explains forgotten words, offers last rice seed and promises to take child home, child plants it and says rice, a sprout emits golden light that stops above a ruined building to the east. Check dialogue clarity, readable mobile structure, and storyboard alignment with shot directions. Report any concrete issues with evidence. Never edit files."
+}
