@@ -1,0 +1,7 @@
+{
+  "mode": "audit",
+  "issue": 2,
+  "sourceSha": "581b4f77fb87048d85e39e633df8ebb650a31b8b",
+  "sourceBranch": "main",
+  "instructions": "Read README.md only. Report its exact heading, actual scope, and limitations in the structured audit report. Leave findings empty if there are no findings. Do not modify repository files or run commands beyond reading files for this check."
+}
