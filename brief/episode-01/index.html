@@ -78,7 +78,7 @@ for(const [i,scene] of scenes.entries()){
  for(const [j,[title,camera,key,action,dialogue,sound,next,subject]] of scene.shots.entries()){
   const card=make("article");card.id="shot-"+(i+1)+"-"+(j+1);
   const heading=make("div",null,"shot-label");
-  heading.append(make("p","ช็อต "+(i+1)+"."+String(j+1).padStart(2)),make("h3",title));
+  heading.append(make("p","ช็อต "+(i+1)+"."+String(j+1).padStart(2,"0")),make("h3",title));
   const fig=make("figure"), cv=make("canvas");cv.width=420;cv.height=220;cv.setAttribute("role","img");cv.setAttribute("aria-label",subject+" — "+action);fig.append(cv,make("figcaption",subject));
   const dl=make("dl");for(const [label,value] of [["มุมกล้อง",camera],["การกระทำ",action],["บทพูด",dialogue],["เสียง",sound],["ต่อไป",next]]) dl.append(make("dt",label),make("dd",value,label==="บทพูด"?"line":null));
   card.append(heading,fig,dl);cards.append(card);sketch(cv,key);
