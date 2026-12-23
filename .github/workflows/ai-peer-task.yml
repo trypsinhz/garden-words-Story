@@ -108,7 +108,7 @@ jobs:
         with:
           name: peer-task-${{ github.event.pull_request.number }}
           path: /tmp/peer-payload
-      - name: Validate report and patch then publish permitted results
+      - name: Validate report and patch then publish commit and report
         run: |
           export PEER_ORIGIN
           PEER_ORIGIN=$(git remote get-url origin)

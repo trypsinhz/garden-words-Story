@@ -118,7 +118,7 @@ async function main() {
     const paths = [...new Set([...tracked,...untracked])];
     if (!allowedChanges(t.mode, paths)) throw Error('Task attempted edits outside its allowed mode/scope');
     assertLive(t);
-    let changePr = null;
+    let published = null;
     if (paths.length) {
       const branch = `claude/task-${t.issue}-${process.env.GITHUB_RUN_ID}`;
       git('checkout','-b',branch);
@@ -127,16 +127,14 @@ async function main() {
       assertLive(t);
       // New branch only; never push to the source branch or force-push.
       git('push','origin',`HEAD:refs/heads/${branch}`);
-      const body = `${r.summary}\n\nSource: ${t.sourceSha}\n\nTests and limitations:\n${r.limitations.map(x=>`- ${x}`).join('\n')}\n\nTask #${t.issue}. Awaiting Codex verification. Owner must explicitly authorize merge and deploy.`;
-      writeFileSync(`${dir}/pr-body.md`,body);
-      changePr = gh('pr','create','-R',process.env.GITHUB_REPOSITORY,'--head',branch,'--base',t.sourceBranch,'--title',`[claude] ${t.mode} task #${t.issue}`,'--body-file',`${dir}/pr-body.md`);
+      published = {branch, sha: git('rev-parse','HEAD')};
     }
     const findings = r.findings.map(f=>`- **${f.id} ${f.file}**: ${f.problem}\n  Evidence: ${f.evidence}`).join('\n');
-    const text = `<!-- peer-task-result source=${t.sourceSha} mode=${t.mode} -->\n## Claude ${t.mode}: awaiting Codex validation\n\n${r.summary}\n\nRound: 1\nSource: \`${t.sourceBranch}\` @ \`${t.sourceSha}\`\nDispatch PR: #${event().pull_request.number}\n${changePr ? `Changes: ${changePr}\n` : ''}\n${findings || 'No candidate findings reported.'}\n\nCoverage:\n${r.coverage.map(x=>`- ${x}`).join('\n')}\n\nLimitations:\n${r.limitations.map(x=>`- ${x}`).join('\n')}\n\n${t.mode==='review' ? `Claude verdict: **${r.verdict}**. This does not grant merge/deploy permission.\n` : ''}Codex must independently validate these findings and changes before any fixes are approved. No merge or deploy performed.\n\nRun: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
+    const text = `<!-- peer-task-result source=${t.sourceSha} mode=${t.mode} -->\n## Claude ${t.mode}: awaiting Codex validation\n\n${r.summary}\n\nRound: 1\nSource: \`${t.sourceBranch}\` @ \`${t.sourceSha}\`\nDispatch PR: #${event().pull_request.number}\n${published ? `Changes branch: \`${published.branch}\` @ \`${published.sha}\`\nCodex opens the work PR after verifying this branch.\n` : ''}\n${findings || 'No candidate findings reported.'}\n\nCoverage:\n${r.coverage.map(x=>`- ${x}`).join('\n')}\n\nLimitations:\n${r.limitations.map(x=>`- ${x}`).join('\n')}\n\n${t.mode==='review' ? `Claude verdict: **${r.verdict}**. This does not grant merge/deploy permission.\n` : ''}Codex must independently validate these findings and changes before any fixes are approved. No merge or deploy performed.\n\nRun: ${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
     writeFileSync(`${dir}/summary.md`, text);
     comment(t.issue,text);
     if (t.pr) comment(t.pr,text);
-    console.log(changePr || `${t.mode}: report posted, waiting for Codex`);
+    console.log(`${t.mode}: report posted, waiting for Codex`);
     return;
   }
   if (cmd === 'dispatch') {
