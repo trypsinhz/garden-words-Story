@@ -360,7 +360,7 @@ class Setup:
 class Action:
     def __init__(self):
         self.valley = Image.open(rw.REFS / "valley.jpg").convert("RGB")
-        self.wide, self.side, self.close = Setup(1.0), Setup(1.3, 690, 443), Setup(2.1, 455, 440)
+        self.wide, self.side, self.close = Setup(1.0), Setup(1.2, 660, 420), Setup(2.1, 455, 440)
         self.back_fog = [rw.Fog(7, 215, 150, .34, 5, [(280, 0), (440, 1), (1040, 1), (1180, 0)]),
                          rw.Fog(11, 385, 130, .42, -8, [(300, 0), (520, 1), (1100, 1), (1279, 0)])]
         self.bank = rw.Fog(23, 130, 540, .98, -9, [(620, 0), (800, 1), (1279, 1)])

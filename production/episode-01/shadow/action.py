@@ -137,7 +137,7 @@ FRONT_FOG = [(0, 1), (.2, 1), (.75, .62), (1.15, .55), (1.9, .32), (7.0, .32), (
 # A point that swells, dips like a held breath, then flashes once.
 LIGHT = [(5.4, 0), (5.6, .14), (5.95, .3), (6.12, .2), (6.21, .2), (BURST, 1), (6.5, 1), (7.4, .55),
          (8, .3)]
-FLASH = [(6.21, 0), (BURST, .65), (WIDE, .35), (6.6, 0)]            # whole-frame wash
+FLASH = [(6.21, 0), (BURST, .2), (WIDE, .1), (6.6, 0)]      # whole-frame wash; faint, so faces read
 
 
 def ankle_at(body, x, y, pitch):
