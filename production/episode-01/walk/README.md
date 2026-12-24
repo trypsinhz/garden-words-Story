@@ -3,8 +3,9 @@
 Source for a silent six-second animation: 1280x720, 24 fps, 144 frames, locked camera.
 It follows shot 1.01 in `brief/episode-01/index.html`. Rendered files go to `out/`, which git ignores.
 
-**Status: the code was written without being run.** The authoring runner blocked Python and had
-no ffmpeg, so neither the tests nor a render has been tried. Follow the steps below in order.
+**Verification:** Codex ran the eight timeline tests and rendered a captioned 6-second MP4.
+The preferred hip height was lowered to limit vertical frame-to-frame jumps while keeping foot contacts fixed.
+The Thai subtitle uses a Latin fallback for its question mark when necessary.
 
 ## Run
 

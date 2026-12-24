@@ -456,9 +456,21 @@ def build_caption(font_path):
     engine = ImageFont.Layout.RAQM if raqm else ImageFont.Layout.BASIC
     font = ImageFont.truetype(str(path), 36, layout_engine=engine)
     layer = Image.new("RGBA", (tl.WIDTH, tl.HEIGHT))
-    ImageDraw.Draw(layer).text((tl.WIDTH // 2, 676), tl.CAPTION, font=font, anchor="ms",
-                               fill=(250, 248, 238, 255), stroke_width=3,
-                               stroke_fill=(20, 26, 24, 255))
+    draw = ImageDraw.Draw(layer)
+    runs = [(tl.CAPTION, font)]
+    if (tl.CAPTION.endswith("?")
+            and bytes(font.getmask("?")) == bytes(font.getmask("\u0378"))):
+        try:
+            punctuation = ImageFont.truetype("DejaVuSans-Bold.ttf", 36)
+        except OSError:
+            punctuation = ImageFont.truetype(str(path), 36)
+        runs = [(tl.CAPTION[:-1], font), ("?", punctuation)]
+    x = (tl.WIDTH - sum(draw.textlength(text, font=face) for text, face in runs)) / 2
+    for text, face in runs:
+        draw.text((x, 676), text, font=face, anchor="ls",
+                  fill=(250, 248, 238, 255), stroke_width=3,
+                  stroke_fill=(20, 26, 24, 255))
+        x += draw.textlength(text, font=face)
     return layer
 
 

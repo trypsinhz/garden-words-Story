@@ -23,7 +23,7 @@ THIGH = SCALE * hypot(KNEE[0] - HIP[0], KNEE[1] - HIP[1])
 SHIN = SCALE * hypot(ANKLE[0] - KNEE[0], ANKLE[1] - KNEE[1])
 ANKLE_H = SCALE * (SOLE_Y - ANKLE[1])
 MAX_REACH = 0.995 * (THIGH + SHIN)   # never quite lock the knee
-STAND = 103.5                        # preferred hip-to-ankle height, px
+STAND = 100.0                        # preferred hip-to-ankle height, px
 BALL, HEEL = 70 * SCALE, -28 * SCALE  # foot pivots, px from the ankle
 TOE_OFF, STRIKE = 24.0, -10.0         # foot pitch, degrees
 
