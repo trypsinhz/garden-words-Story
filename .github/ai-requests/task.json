@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 24,
+  "sourceBranch": "codex/episode-one-walk-test",
+  "sourceSha": "2a1dc6a780dd371a3c64b6884c721c801ff4f173",
+  "instructions": "Create a real six-second opening walk animation with the supplied refs in production/episode-01/walk/refs. Keep the original child head, straw hat, plaid shirt and blue overalls recognizable. Build articulated arms and legs from image regions or matching parts, with alternating grounded footfalls, some knee flexion, counter-swinging arms, weight shift, stop and visible turn to look back, then notice the GARDEN sign. Use the original valley background with an understated broken wooden sign and light fog. Locked wide camera; match shot 1.01 in brief/episode-01/index.html. Produce source only (prefer Python Pillow + ffmpeg via a documented CLI that Codex can run; output a silent 1280x720 MP4 at 24 fps, exactly 6 s; optional Thai caption from sec 3.75). Do not commit rendered binaries or generate audio. Modify only production/episode-01/walk/, preserve refs. Verify what you can in the runner and document runnable commands and any limits. Codex will render and review the result. Media provider tools are not needed."
+}
