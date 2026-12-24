@@ -15,7 +15,7 @@ import timeline as tl  # noqa: E402
 
 FPS, DURATION = tl.FPS, 8
 FRAMES = FPS * DURATION
-SIDE, CLOSE, WIDE = 2.0, 5.0, 6.375      # cut times, all on whole frames
+REACTION, THREAT, SIDE, REGROUP, CLOSE, WIDE = (f / FPS for f in (42, 54, 65, 100, 120, 153))
 BURST, HIT = 6.25, 154 / FPS             # flash; its ring reaches the shadow just after the cut
 
 
@@ -119,7 +119,7 @@ SHADOW_HEAD = [(0, 9), (.8, 9), (1.05, -2), (2.1, 0), (2.55, 7), (2.88, -5), (3.
                (6.42, 0), (6.6, 22), (8, 12)]
 SHADOW_ARMS = {
     "claw": ([(0, 8), (.8, 8), (1.0, -10), (1.25, 6), (2.0, 8), (2.5, 66), (2.66, 70), (2.95, 24),
-              (3.2, 20), (3.44, -78), (3.62, -116), (3.8, -100), (4.15, -30), (4.3, -22),
+              (3.2, 20), (3.44, -78), (3.62, -116), (3.8, -100), (4.15, -30), (4.3, -22), (4.82, -57), (5.12, -42),
               (6.42, -35), (6.58, -128), (7.17, -112), (8, -95)],
              [(0, -18), (.8, -18), (1.0, -48), (1.25, -20), (2.0, -18), (2.5, -70), (3.2, -75),
               (3.44, -4), (3.62, -6), (3.8, -50), (4.15, -95), (4.5, -60), (6.42, -70),
@@ -137,7 +137,7 @@ FRONT_FOG = [(0, 1), (.2, 1), (.75, .62), (1.15, .55), (1.9, .32), (7.0, .32), (
 # A point that swells, dips like a held breath, then flashes once.
 LIGHT = [(5.4, 0), (5.6, .14), (5.95, .3), (6.12, .2), (6.21, .2), (BURST, 1), (6.5, 1), (7.4, .55),
          (8, .3)]
-FLASH = [(6.21, 0), (BURST, .2), (WIDE, .1), (6.6, 0)]      # whole-frame wash; faint, so faces read
+FLASH = [(6.21, 0), (BURST, .14), (WIDE, .07), (6.6, 0)]      # whole-frame wash; faint, so faces read
 
 
 def ankle_at(body, x, y, pitch):

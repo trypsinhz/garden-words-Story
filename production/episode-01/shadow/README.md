@@ -3,10 +3,9 @@
 Source for a silent, non-graphic eight-second fantasy test: 1280x720, 24 fps, 192 frames.
 Rendered files go to `out/`, which git ignores.
 
-**Verification:** Codex ran all 13 motion tests after both implementation rounds and inspected
-the rendered near-miss and flash frames. Round 2 widened the side-shot margin and reduced the
-full-frame flash wash after the first render review. The source renders silently; sound effects
-were mixed into the separate delivered preview.
+**Production:** The Claude Actions run exceeded its 60-turn limit and uploaded a report without
+a patch. Codex applied the recovered shot plan, verified the motion tests, and rendered the preview.
+The existing sound effects were edited into the delivered video separately.
 
 ## Run
 
@@ -27,40 +26,18 @@ Other options: `--still 3.0` writes one frame, `--frames DIR` writes 192 PNGs wi
 
 ## What happens
 
-The kid is always screen left facing right, and the shadow is always screen right facing left.
-Each camera is locked.
+The shot sequence holds the child's screen-left relationship to the Shadow Farmer.
+All cut times are frame-aligned at 24 fps.
 
-| Seconds | Camera | Action |
+| Frames | Setup | Action |
 | --- | --- | --- |
-| 0.00–1.20 | Wide | Kid looks away. Behind, a shape and two eyes show in the fog; at 0.8 its head and claw lift |
-| 1.20–2.00 | Wide | Shadow steps at 1.20 and 1.76. Kid turns between 1.22 and 1.50 and flinches |
-| 2.00–2.66 | Side, full body | Shadow coils back and holds from 2.50. Kid sinks into a crouch |
-| 2.66–3.44 | Side | Shadow rushes. Kid pushes off at 2.88, near foot lands at 3.16 |
-| 3.46 | Side | Near miss: the claw passes just in front of the hat brim as the kid leans back |
-| 3.50–5.00 | Side | Kid's far foot lands at 3.50 with a burst of dirt, knees sink to 3.63, then the kid rises |
-| 5.00–6.25 | Close | Hand rises by 5.50 and trembles. A small light point grows from 5.40 and dips at 6.12 |
-| 6.25–6.37 | Close | One bright flash |
-| 6.37–8.00 | Wide | Light ring reaches the shadow at 6.42. It reels back, steps at 6.69 and 6.97, fades into fog |
-
-### Sound cues
-
-Frame = seconds × 24. No audio is made here.
-
-| Seconds | Frame | Cue |
-| --- | --- | --- |
-| 0.80 | 19 | Shadow stirs |
-| 1.20, 1.76 | 29, 42 | Heavy footfalls |
-| 2.50–2.66 | 60–64 | Held breath, near silence |
-| 2.66 | 64 | Rush starts; strides land at 2.96, 3.08, 3.26, 3.44 (frames 71, 74, 78, 83) |
-| 3.16 | 76 | Kid's light step |
-| 3.46 | 83 | Claw whoosh, closest point |
-| 3.50 | 84 | Kid's main landing and dirt |
-| 5.40–6.12 | 130–147 | Light point builds, trembling |
-| 6.12–6.21 | 147–149 | Dip before the flash |
-| 6.25 | 150 | Flash |
-| 6.375 | 153 | Cut to wide |
-| 6.42 | 154 | Ring hits, recoil starts |
-| 6.69, 6.97, 7.29 | 161, 167, 175 | Shadow's stumbling steps |
+| 0–41 | Wide | Reveal the shadow through fog |
+| 42–53 | Child close | The child reacts and looks right |
+| 54–64 | Tilted shadow close | Eye glint and coil before the rush |
+| 65–99 | Full-body side | Rush, near miss, planted landing and dust |
+| 100–119 | Medium two-shot | The shadow raises its free arm again |
+| 120–152 | Hand and face close | Hand light gathers, dips and releases at frame 150 |
+| 153–191 | Wide return | Ring reaches the shadow at frame 154, followed by recoil and fog |
 
 ## How it works
 

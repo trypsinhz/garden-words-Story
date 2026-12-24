@@ -341,11 +341,48 @@ def magic(frame, cam, light, t, level):
             draw.ellipse((x - r, y - r, x + r, y + r), fill=PALE_GOLD)
     age = t - ac.BURST
     if 0 <= age < .5:
-        r, width = (20 + 800 * age) * z, max(2, round(12 * z * (1 - age / .5)))
+        arrival = ac.HIT - ac.BURST
+        target = ac.shadow_pose(ac.HIT).pelvis
+        contact_radius = hypot(target[0] - 45 - light[0], target[1] - 130 - light[1])
+        radius = 12 + (contact_radius - 12) * min(age / arrival, 1)
+        radius += max(0, age - arrival) * 650
+        r, width = radius * z, max(2, round(11 * z * (1 - age / .5)))
         ring = Image.new("L", (W, H), 0)
         ImageDraw.Draw(ring).ellipse((at[0] - r, at[1] - r, at[0] + r, at[1] + r),
                                      outline=int(210 * (1 - age / .5)), width=width)
         frame.paste(PALE_GOLD, (0, 0), ring.filter(ImageFilter.GaussianBlur(4 * z)))
+
+
+def speed_lines(frame, t):
+    """Sparse edge streaks leave the characters' silhouettes and planted feet clear."""
+    envelope = tl.ease((t - ac.SIDE) / .12) * (1 - tl.ease((t - 3.34) / .23))
+    if envelope <= 0:
+        return
+    mask = Image.new("L", (W, H))
+    draw = ImageDraw.Draw(mask)
+    for i, y in enumerate((34, 64, 117, 155, 563, 613, 653, 691)):
+        x = W - ((i * 117 + (t - ac.SIDE) * 360) % 350)
+        draw.line((x, y, x - 80 - (i % 3) * 40, y - 12),
+                  fill=round(envelope * (65 + (i % 3) * 19)), width=2 + i % 3)
+    frame.paste((215, 235, 250), (0, 0), mask)
+
+
+def impact_accent(frame, cam, t):
+    age = (t - ac.HIT) * ac.FPS
+    if not 0 <= age < 5:
+        return
+    farmer = ac.shadow_pose(t)
+    x, y = cam.at((farmer.pelvis[0] - 45, farmer.pelvis[1] - 130))
+    stroke = Image.new("L", (W, H))
+    draw = ImageDraw.Draw(stroke)
+    opacity = round(240 * (1 - age / 5))
+    for i, angle in enumerate((-.78, -.38, .04, .38, .85)):
+        near = 13 + age * 7
+        far = near + (42 if i % 2 else 65)
+        dx, dy = cos(angle), sin(angle)
+        draw.line((x + near * dx, y + near * dy, x + far * dx, y + far * dy),
+                  fill=opacity, width=3 if i % 2 else 5)
+    frame.paste(PALE_GOLD, (0, 0), stroke)
 
 
 # --- Shot ----------------------------------------------------------------------------------
@@ -360,21 +397,29 @@ class Setup:
 class Action:
     def __init__(self):
         self.valley = Image.open(rw.REFS / "valley.jpg").convert("RGB")
-        self.wide, self.side, self.close = Setup(1.0), Setup(1.2, 660, 420), Setup(2.1, 455, 440)
+        self.wide = Setup(1.0)
+        self.reaction = Setup(2.65, 448, 371)
+        self.threat = Setup(2.35, 950, 377)
+        self.side = Setup(1.2, 660, 420)
+        self.regroup = Setup(1.62, 525, 429)
+        self.close = Setup(2.27, 410, 441)
+        self.shots = ((0, self.wide), (ac.REACTION, self.reaction), (ac.THREAT, self.threat),
+                      (ac.SIDE, self.side), (ac.REGROUP, self.regroup),
+                      (ac.CLOSE, self.close), (ac.WIDE, self.wide))
         self.back_fog = [rw.Fog(7, 215, 150, .34, 5, [(280, 0), (440, 1), (1040, 1), (1180, 0)]),
                          rw.Fog(11, 385, 130, .42, -8, [(300, 0), (520, 1), (1100, 1), (1279, 0)])]
         self.bank = rw.Fog(23, 130, 540, .98, -9, [(620, 0), (800, 1), (1279, 1)])
         self.mist = rw.Fog(31, 550, 140, .55, 10, [(380, 0), (560, 1), (1279, 1)])
 
     def setup_at(self, t):
-        if ac.SIDE <= t < ac.CLOSE:
-            return self.side
-        return self.close if ac.CLOSE <= t < ac.WIDE else self.wide
+        return next(setup for start, setup in reversed(self.shots) if t >= start)
 
     def frame(self, n):
         t = n / ac.FPS
         setup = self.setup_at(t)
-        cam, near_view = setup.cam, setup is self.close
+        cam = setup.cam
+        near_view = setup in (self.close, self.reaction)
+        threat_view = setup is self.threat
         plate = self.valley.copy()
         for fog in self.back_fog:
             plate.paste(fog.COLOUR, (0, 0), fog_mask(fog, t, 1))
@@ -384,9 +429,16 @@ class Action:
         palm = ac.kid_hand(kid)
         light = palm[0] + 24, palm[1] - 5       # floats just ahead, so the hand stays readable
 
-        eyes = self.draw_farmer(frame, setup, t, level)
+        if threat_view:
+            frame = Image.blend(frame, Image.new("RGB", (W, H), (19, 35, 54)), .43)
+        if setup is self.side:
+            speed_lines(frame, t)
+        eyes = [] if setup is self.reaction else self.draw_farmer(
+            frame, setup, t, level, silhouette=threat_view)
         if near_view:                       # the shadow and valley fall out of focus
-            frame = frame.filter(ImageFilter.GaussianBlur(4))
+            frame = frame.filter(ImageFilter.GaussianBlur(5))
+            if setup is self.close:
+                frame = Image.blend(frame, Image.new("RGB", (W, H), (17, 24, 35)), .38)
         fog = ImageChops.lighter(fog_mask(self.bank, t, tl.keyed(t, ac.FRONT_FOG)),
                                  fog_mask(self.mist, t, 1))
         frame.paste(rw.Fog.COLOUR, (0, 0), cam.view(fog))
@@ -395,14 +447,21 @@ class Action:
 
         contact(frame, cam, kid)
         glow(frame, cam.at(light), 330 * cam.zoom, GOLD, .5 * level)
-        setup.kid.draw(frame, kid, cam, open_hand=t >= ac.CLOSE)   # hand art swaps on the cut
+        if not threat_view:
+            setup.kid.draw(frame, kid, cam, open_hand=t >= ac.CLOSE)  # hand art swaps on the cut
         dust(frame, cam, t)
         if level > 0:
             magic(frame, cam, light, t, level)
+            impact_accent(frame, cam, t)
+        if threat_view:
+            # Overscan before a short Dutch angle so all four corners stay filled.
+            margin_x, margin_y = 112, 63
+            frame = frame.rotate(-5, resample=rw.BICUBIC).crop(
+                (margin_x, margin_y, W - margin_x, H - margin_y)).resize((W, H), rw.BICUBIC)
         flash = tl.keyed(t, ac.FLASH)
         return Image.blend(frame, Image.new("RGB", (W, H), PALE_GOLD), flash) if flash else frame
 
-    def draw_farmer(self, frame, setup, t, level):
+    def draw_farmer(self, frame, setup, t, level, silhouette=False):
         """Draw the shadow and return its eye positions in the frame."""
         cam, farmer, pose = setup.cam, setup.farmer, ac.shadow_pose(t)
         if pose.alpha <= 0:
@@ -414,7 +473,7 @@ class Action:
                 ghost, at, _ = farmer.layer(ac.shadow_pose(t - back), cam)
                 frame.paste(GHOST, at, scaled(ghost.getchannel("A"), strength * trail))
         hit = tl.ease((t - ac.HIT) / .15)
-        image, at, eyes = farmer.layer(pose, cam, dark=.55 * hit)
+        image, at, eyes = farmer.layer(pose, cam, dark=.58 if silhouette else .55 * hit)
         alpha = image.getchannel("A")
         frame.paste(image, at, scaled(alpha, pose.alpha))
         if level > 0:                                          # golden rim on the kid's side
