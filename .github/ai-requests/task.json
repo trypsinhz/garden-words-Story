@@ -1,0 +1,7 @@
+{
+  "mode": "audit",
+  "issue": 20,
+  "sourceBranch": "codex/episode-one-camera-review",
+  "sourceSha": "883fe177c0fa69109040bb853bb31bae962f3a8d",
+  "instructions": "Assess only. Do not generate media, spend credits, install tools or change files. Read brief/episode-01/index.html and provide a compact numbered list for all 10 shots: what existing asset or reference can be reused, exact additional image(s) Codex would need, and cheapest reasonable motion method. Codex verified GitHub paths in trypsinhz/garden-words-game/main: game/shared/characters/kid/story/kid-{idle,happy,surprise,tired}.png, game/shared/characters/flora/story/{idle,give,happy,point,surprise,worry}.png, and game/assets/audio/story/ch01-s{01,02,03,05,06,07,08,10,11}.mp3. Cross-repo access not assumed; distinguish known paths from visual/audio content you can verify. State whether this Actions session exposes tools to actually generate reference-image video, Thai speech or effects, edit and mix, or only prepare instructions. Do not call media tools. Separate practical options for Codex versus Claude; highlight continuity, subtitle/spoken text and voice coverage. Put the substantive assessment in summary and report actual coverage and limitations. Use Thai if practical."
+}
