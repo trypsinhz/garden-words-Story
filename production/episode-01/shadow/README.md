@@ -3,9 +3,10 @@
 Source for a silent, non-graphic eight-second fantasy test: 1280x720, 24 fps, 192 frames.
 Rendered files go to `out/`, which git ignores.
 
-**Verification:** Codex ran all eight motion tests and inspected rendered frames across the three camera setups.
-The test shows a readable dodge, landing and golden-light reaction. The Shadow Farmer remains a
-three-quarter-view cut-out, so the side camera does not show a fully rotated profile.
+**Verification:** Codex tested and inspected the first cut. The suspense retime below has not yet been
+run or rendered: its poses were worked out by hand from the source. Run the steps below before using it.
+The Shadow Farmer remains a three-quarter-view cut-out, so the side camera does not show a fully
+rotated profile.
 
 ## Run
 
@@ -31,12 +32,35 @@ Each camera is locked.
 
 | Seconds | Camera | Action |
 | --- | --- | --- |
-| 0.00–2.00 | Wide | Kid looks away, notices at 1.2 and flinches. Shadow steps out of the fog |
-| 2.00–2.80 | Side, full body | Shadow coils back. Kid sinks into a crouch |
-| 2.80–3.55 | Side | Shadow rushes in four strides. Kid steps aside, near foot then far foot |
-| 3.55–5.00 | Side | Shadow's reach finds only air. Kid absorbs the landing and rises, feet planted |
-| 5.00–6.62 | Close | Kid raises an open hand. Golden light gathers, then flares at 6.12 |
-| 6.62–8.00 | Wide | Second pulse lands at 6.75. Shadow recoils as a silhouette and fades into fog |
+| 0.00–1.20 | Wide | Kid looks away. Behind, a shape and two eyes show in the fog; at 0.8 its head and claw lift |
+| 1.20–2.00 | Wide | Shadow steps at 1.20 and 1.76. Kid turns between 1.22 and 1.50 and flinches |
+| 2.00–2.66 | Side, full body | Shadow coils back and holds from 2.50. Kid sinks into a crouch |
+| 2.66–3.44 | Side | Shadow rushes. Kid pushes off at 2.88, near foot lands at 3.16 |
+| 3.46 | Side | Near miss: the claw passes just in front of the hat brim as the kid leans back |
+| 3.50–5.00 | Side | Kid's far foot lands at 3.50 with a burst of dirt, knees sink to 3.63, then the kid rises |
+| 5.00–6.25 | Close | Hand rises by 5.50 and trembles. A small light point grows from 5.40 and dips at 6.12 |
+| 6.25–6.37 | Close | One bright flash |
+| 6.37–8.00 | Wide | Light ring reaches the shadow at 6.42. It reels back, steps at 6.69 and 6.97, fades into fog |
+
+### Sound cues
+
+Frame = seconds × 24. No audio is made here.
+
+| Seconds | Frame | Cue |
+| --- | --- | --- |
+| 0.80 | 19 | Shadow stirs |
+| 1.20, 1.76 | 29, 42 | Heavy footfalls |
+| 2.50–2.66 | 60–64 | Held breath, near silence |
+| 2.66 | 64 | Rush starts; strides land at 2.96, 3.08, 3.26, 3.44 (frames 71, 74, 78, 83) |
+| 3.16 | 76 | Kid's light step |
+| 3.46 | 83 | Claw whoosh, closest point |
+| 3.50 | 84 | Kid's main landing and dirt |
+| 5.40–6.12 | 130–147 | Light point builds, trembling |
+| 6.12–6.21 | 147–149 | Dip before the flash |
+| 6.25 | 150 | Flash |
+| 6.375 | 153 | Cut to wide |
+| 6.42 | 154 | Ring hits, recoil starts |
+| 6.69, 6.97, 7.29 | 161, 167, 175 | Shadow's stumbling steps |
 
 ## How it works
 
@@ -54,6 +78,7 @@ Each camera is locked.
 
 - **Cut edges or gaps:** adjust `Cut regions` or `OPEN_HAND` in `render_action.py`.
 - **Timing or acting:** edit the key lists in `action.py`, then rerun the tests.
+- **Dirt, claw streak or flash too strong:** adjust `DUST`, `SWIPE` or `FLASH` in `action.py`.
 - **Shadow too faint or too strong:** adjust `SHADOW_ALPHA` and `FRONT_FOG` in `action.py`.
 
 ## Limits

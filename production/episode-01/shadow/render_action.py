@@ -20,6 +20,7 @@ import timeline as tl
 HERE = Path(__file__).resolve().parent
 W, H = tl.WIDTH, tl.HEIGHT
 GOLD, PALE_GOLD, GHOST = (255, 196, 84), (255, 240, 190), (134, 154, 188)
+EYE_LIGHT, DIRT, CRUMB = (214, 232, 255), (156, 132, 102), (74, 56, 40)
 
 # --- Cut regions, refs/shadow.png pixels. Check with --parts. ------------------------
 HEAD = [(222, 0), (340, 0), (345, 45), (455, 45), (460, 100), (532, 110), (532, 165), (480, 220),
@@ -178,7 +179,7 @@ class Farmer:
             x, y = cam.at(p)
             return x - left, y - top
 
-        pelvis, narrow = local(pose.pelvis), 0.88
+        pelvis, narrow = local(pose.pelvis), ac.S_NARROW
 
         def on_torso(p):
             x, y = tl.rotate((p[0] - ac.S_PELVIS[0]) * k * narrow, (p[1] - ac.S_PELVIS[1]) * k,
@@ -289,11 +290,47 @@ SPARKS = [(random.Random(i).uniform(0, 2 * pi), random.Random(i + 99).uniform(.5
            random.Random(i + 199).random()) for i in range(30)]
 
 
+def dust(frame, cam, t):
+    """Dirt puffs and a few hopping crumbs from each hard foot plant."""
+    mask, crumbs = Image.new("L", (W, H), 0), []
+    draw = ImageDraw.Draw(mask)
+    for (land, _, x, y), way, size in ac.DUST:
+        u = (t - land) / ac.DUST_LIFE
+        if not 0 <= u < 1:
+            continue
+        out = 1 - (1 - u) ** 2                             # bursts, then hangs
+        for i, (angle, speed, lift) in enumerate(SPARKS[:18]):
+            side = (55 * cos(angle) + 30 * way) * speed * size
+            if i % 3:
+                px, py = cam.at((x + side * out, y - 34 * lift * out * size))
+                r = (6 + 16 * u) * speed * size * cam.zoom
+                draw.ellipse((px - r, py - r, px + r, py + r), fill=int(150 * (1 - u)))
+            else:
+                hop = 170 * u * (1 - u) * speed * size
+                crumbs.append((cam.at((x + 1.3 * side * u, y - hop)), 2.2 * (1 - u) * cam.zoom))
+    if not crumbs:
+        return
+    frame.paste(DIRT, (0, 0), mask.filter(ImageFilter.GaussianBlur(4 * cam.zoom)))
+    draw = ImageDraw.Draw(frame)
+    for (px, py), r in crumbs:
+        draw.ellipse((px - r, py - r, px + r, py + r), fill=CRUMB)
+
+
+def swipe(frame, cam, t):
+    """Pale streak behind the claw, so the miss reads at full speed."""
+    tips = [cam.at(ac.shadow_claw(ac.shadow_pose(t - k / 48))) for k in range(6)]
+    mask = Image.new("L", (W, H), 0)
+    draw = ImageDraw.Draw(mask)
+    for k in reversed(range(5)):
+        draw.line((tips[k], tips[k + 1]), fill=170 - 32 * k, width=round((10 - 1.6 * k) * cam.zoom))
+    frame.paste(EYE_LIGHT, (0, 0), mask.filter(ImageFilter.GaussianBlur(2 * cam.zoom)))
+
+
 def magic(frame, cam, light, t, level):
-    """Bright core, drifting motes, and a ring from each flare. Fantasy light only."""
+    """A small point that grows with level, drifting motes, and one ring from the flash."""
     z, at = cam.zoom, cam.at(light)
     glow(frame, at, 150 * z, GOLD, .42 * level)
-    glow(frame, at, 40 * z * (.7 + .3 * level), PALE_GOLD, level)
+    glow(frame, at, 40 * z * (.25 + .75 * level), PALE_GOLD, 2.5 * level)
     draw = ImageDraw.Draw(frame)
     for angle, speed, offset in SPARKS:
         life = (t * .9 * speed + offset) % 1
@@ -302,14 +339,13 @@ def magic(frame, cam, light, t, level):
         r = 2.6 * z * level * (1 - life)
         if r > .6:
             draw.ellipse((x - r, y - r, x + r, y + r), fill=PALE_GOLD)
-    for start in (ac.BURST, ac.PULSE):
-        age = t - start
-        if 0 <= age < .5:
-            r, width = (20 + 800 * age) * z, max(2, round(12 * z * (1 - age / .5)))
-            ring = Image.new("L", (W, H), 0)
-            ImageDraw.Draw(ring).ellipse((at[0] - r, at[1] - r, at[0] + r, at[1] + r),
-                                         outline=int(210 * (1 - age / .5)), width=width)
-            frame.paste(PALE_GOLD, (0, 0), ring.filter(ImageFilter.GaussianBlur(4 * z)))
+    age = t - ac.BURST
+    if 0 <= age < .5:
+        r, width = (20 + 800 * age) * z, max(2, round(12 * z * (1 - age / .5)))
+        ring = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(ring).ellipse((at[0] - r, at[1] - r, at[0] + r, at[1] + r),
+                                     outline=int(210 * (1 - age / .5)), width=width)
+        frame.paste(PALE_GOLD, (0, 0), ring.filter(ImageFilter.GaussianBlur(4 * z)))
 
 
 # --- Shot ----------------------------------------------------------------------------------
@@ -348,24 +384,29 @@ class Action:
         palm = ac.kid_hand(kid)
         light = palm[0] + 24, palm[1] - 5       # floats just ahead, so the hand stays readable
 
-        self.draw_farmer(frame, setup, t, level)
+        eyes = self.draw_farmer(frame, setup, t, level)
         if near_view:                       # the shadow and valley fall out of focus
             frame = frame.filter(ImageFilter.GaussianBlur(4))
         fog = ImageChops.lighter(fog_mask(self.bank, t, tl.keyed(t, ac.FRONT_FOG)),
                                  fog_mask(self.mist, t, 1))
         frame.paste(rw.Fog.COLOUR, (0, 0), cam.view(fog))
+        for eye in eyes:
+            glow(frame, eye, 11 * cam.zoom, EYE_LIGHT, tl.keyed(t, ac.EYE_GLINT))
 
         contact(frame, cam, kid)
         glow(frame, cam.at(light), 330 * cam.zoom, GOLD, .5 * level)
         setup.kid.draw(frame, kid, cam, open_hand=t >= ac.CLOSE)   # hand art swaps on the cut
+        dust(frame, cam, t)
         if level > 0:
             magic(frame, cam, light, t, level)
-        return frame
+        flash = tl.keyed(t, ac.FLASH)
+        return Image.blend(frame, Image.new("RGB", (W, H), PALE_GOLD), flash) if flash else frame
 
     def draw_farmer(self, frame, setup, t, level):
+        """Draw the shadow and return its eye positions in the frame."""
         cam, farmer, pose = setup.cam, setup.farmer, ac.shadow_pose(t)
         if pose.alpha <= 0:
-            return
+            return []
         smoke(frame, cam, t, pose.alpha)
         trail = tl.clamp((ac.shadow_speed(t) - 120) / 250)
         for back, strength in ((.125, .16), (.0625, .3)):      # re-posed echoes, not copies
@@ -381,7 +422,10 @@ class Action:
             rim = ImageChops.subtract(alpha, ImageChops.offset(alpha, edge, 0))
             frame.paste(GOLD, at, scaled(rim, level * (.35 + .6 * hit) * pose.alpha))
         for eye in eyes:
-            glow(frame, eye, 15 * cam.zoom, (214, 232, 255), .9 * pose.alpha * (1 - .5 * hit))
+            glow(frame, eye, 15 * cam.zoom, EYE_LIGHT, .9 * pose.alpha * (1 - .5 * hit))
+        if ac.SWIPE[0] <= t < ac.SWIPE[1]:
+            swipe(frame, cam, t)
+        return eyes
 
 
 # --- Output ----------------------------------------------------------------------------------
