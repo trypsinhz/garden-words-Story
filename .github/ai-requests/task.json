@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 36,
+  "sourceBranch": "codex/shadow-cinematic-source",
+  "sourceSha": "10f83f4f02c2fb37d3e99c156b1b8cf95607d495",
+  "instructions": "Rebuild the eight-second 192-frame original fantasy Shadow Farmer animation into a noticeably cinematic anime-inspired sequence. Use existing assets and rig, edit only production/episode-01/shadow source. Use genuinely different visual framings, not just near-identical crops. Proposed timeline: 0–1.75 wide geography, 1.75–2.25 child reaction close, 2.25–2.71 ominous silhouette close showing anticipation, 2.71–4.17 full-body side near miss and planted landing, 4.17–5 medium two-shot with shadow regrouping so tension continues, 5–6.375 close hand/face with power staged over negative space, then wide to show impact and recoil. Protect consistent screen direction. Use directional speed lines, controlled single stylized impact accent, hand light build/dip/release, glow on nearby surfaces and ring contact simultaneous with recoil. No full white strobe, realistic combat guidance, new images, audio, or committed binary. Use expressive compositions and strong contrast while preserving assets and readability. Keep CLI and add/update timing tests. Give precise sound cue frames. Codex renders and reviews the result before second pass; do not try blocked commands."
+}
