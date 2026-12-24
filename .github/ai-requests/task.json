@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 30,
+  "sourceBranch": "codex/shadow-action-intensify",
+  "sourceSha": "5a4c32fcb2a9a7bc6e49fcf2dc67aef844c3632e",
+  "instructions": "Make the existing 8-second animated fantasy test more suspenseful, source only. Modify only production/episode-01/shadow/, reuse existing rig and art. Hold briefly as the shadow stirs behind the distracted child, sharpen anticipation and rush, show a readable near miss and planted landing in the locked full-body shot with quick dirt/dust feedback, then build a restrained light point at the trembling hand into a distinct flash and immediate wide recoil. Keep screen axis and non-graphic fantasy action, no new images, no music/audio or binaries. Keep duration and CLI, add/update motion checks when relevant. Report timed beats for Codex to mix sound and verify. Keep the patch compact; avoid approval-blocked commands."
+}
