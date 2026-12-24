@@ -3,9 +3,9 @@
 Source for a silent, non-graphic eight-second fantasy test: 1280x720, 24 fps, 192 frames.
 Rendered files go to `out/`, which git ignores.
 
-**Verification:** not run yet. The authoring session could not execute Python, so the tests, stills
-and video are all unrun. Cut lines and timings were set by eye and by hand calculation.
-Check steps 1–3 below before trusting the video.
+**Verification:** Codex ran all eight motion tests and inspected rendered frames across the three camera setups.
+The test shows a readable dodge, landing and golden-light reaction. The Shadow Farmer remains a
+three-quarter-view cut-out, so the side camera does not show a fully rotated profile.
 
 ## Run
 
