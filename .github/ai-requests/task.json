@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 17,
+  "sourceBranch": "codex/episode-one-camera-brief",
+  "sourceSha": "a5cc5c32758870b70c79af87e0fad006e6662f5c",
+  "instructions": "Edit only brief/episode-01/index.html. Improve all 10 lightweight canvas storyboard frames for immediate mobile readability: larger bold labels, distinct easily recognized child and winged Flora silhouettes, clearer props and composition, and visually distinct subject motion versus camera arrows (label camera arrows กล้อง and show a legend). Keep simple local code drawings, no generated imagery, dependencies or external assets. Expand each shot in natural Thai with approximate duration, camera position and height, screen composition, what the opening and closing frames show, explicit direction and endpoint for moves (or locked camera), acting beats and sound timing. Preserve dialogue, story continuity and all four scenes. Inspect every frame for alignment with its camera notes. Keep the site responsive and accessible. Validate JS and report actual checks and limitations."
+}
