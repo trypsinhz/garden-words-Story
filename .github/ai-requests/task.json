@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 30,
+  "sourceBranch": "claude/task-30-51591457593",
+  "sourceSha": "94ae5ed3be3feed30f1adeea128a80bbecc26998",
+  "instructions": "This is the approved second and final revision round for issue 30, following Codex rendered-frame review. Round 1 passed all 13 tests. Make ONLY two focused fixes in shadow render_action.py and/or action.py: (1) at 3.42–3.75s the child is too tight to the left edge of the side camera. Reframe the locked side shot to widen the margin, keeping both boots, both character silhouettes and the near miss readable. Do not change screen direction, pose timing, or world collision path. (2) at frame 150 / 6.25s the whole-frame wash hides the child facial expression and shadow. Keep the golden burst localized to the hand and travelling ring, reduce whole-frame peak to <=0.22, and leave all cue times unchanged. Keep duration/CLI and tests, no media creation or unrelated changes. Treat as compact targeted patch and report precisely."
+}
