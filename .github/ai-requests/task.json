@@ -1,0 +1,7 @@
+{
+  "mode": "implement",
+  "issue": 27,
+  "sourceBranch": "codex/episode-one-shadow-test",
+  "sourceSha": "ff06044d34b87a52f6222b35dd46c209fc610cc6",
+  "instructions": "Create an 8-second (1280x720, 24 fps) standalone fantasy action test, silent and non-graphic, using Pillow and ffmpeg locally. Save code only in production/episode-01/shadow/; reuse the walk/ character pose/render rig and refs without editing walk files. Shadow Farmer reference is in shadow/refs/shadow.png. 0–2 s locked establishing wide: kid screen left, shadow emerges on right through fog. 2–5 s readable full-body side view: shadow rushes as a stylized apparition, kid visibly crouches, steps aside using articulated legs and arms, then plants feet. 5–8 s closer reaction with hand raised and golden magical light followed by cut back wide to silhouette recoiling. Keep the same screen axis, staged anticipation and action/reaction. Code should emphasize actual articulated character motion rather than sprite translation. No real-world tactics, gore, audio, paid tools, or committed video. Keep implementation compact, reuse existing rig. Document how to run and briefly report any unrun tests. Do not spend time trying to get approval to run blocked commands; Codex will render."
+}
