@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เด็กที่อ่านป้ายออก · Garden Words Story</title>
+<meta name="description" content="บรีฟสตอรีบอร์ดตอนที่ 1 ของ Garden Words Story">
+<style>
+:root{--ink:#18271f;--muted:#526358;--paper:#f2f5ec;--line:#d4ddd0;--accent:#d2e6a7;--dark:#182c23}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.65 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #679242;outline-offset:4px}header{background:var(--dark);color:#f8faf4;padding:3.3rem max(1.25rem,calc((100vw - 1120px)/2)) 2.65rem}header p{max-width:50ch;margin:.7rem 0 0;color:#d5e0d2}header .brand{color:var(--accent);font-size:.92rem;letter-spacing:.12em}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.18;margin-top:.45rem}h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25}h3{font-size:1.1rem;line-height:1.4}nav{background:#e4ebdc;border-bottom:1px solid var(--line)}nav ul{max-width:1120px;margin:auto;padding:.65rem 1.25rem;list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}nav a{display:block;text-decoration:none;padding:.45rem .75rem;border-radius:5px;background:#f8faf5}nav a:hover,nav a[aria-current]{background:var(--accent)}main,footer{max-width:1160px;margin:auto;padding:0 1.25rem}section{padding:2.15rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.intro{color:var(--muted);margin:.35rem 0 1.15rem}.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}article{border:1px solid var(--line);background:white;border-radius:.65rem;overflow:hidden;scroll-margin-top:1rem}.shot-label{padding:.85rem .9rem .65rem}.shot-label p{font-size:.9rem;color:var(--muted)}figure{margin:0;background:#f6f6f3;border-block:1px solid var(--line)}canvas{width:100%;height:auto;display:block}figcaption{padding:.3rem .8rem .45rem;color:#354038;font-size:.875rem}dl{margin:.7rem .9rem .95rem}dt{font-weight:700;font-size:.88rem;color:var(--muted);margin-top:.55rem}dd{margin:0}dd.line{font-weight:650}footer{padding-block:1.35rem 2.3rem;color:var(--muted)}@media(max-width:850px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.shots{grid-template-columns:1fr}header{padding-top:2.25rem}section{padding-top:1.6rem}}@media print{header{background:white;color:black;padding:1rem}header p,header .brand{color:black}nav{display:none}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="top"><p class="brand">GARDEN WORDS STORY · ตอนที่ 1</p><h1>เด็กที่อ่านป้ายออก</h1><p>สตอรีบอร์ดสำหรับตรวจบทและมุมกล้อง ตั้งแต่เด็กพบป้ายไม้จนแสงจากต้นข้าวชี้ทางไปยังอาคารเก่า</p></header>
+<nav aria-label="เลือกฉาก"><ul id="nav"></ul></nav>
+<main id="scenes"></main>
+<footer><a href="https://github.com/trypsinhz/garden-words-game/blob/a46e580ff413777ced02c69cfcfd5bc66b935418/game/story/chapters/ch01.js">ต้นฉบับตอนที่ 1</a> · <a href="#top">กลับไปเลือกฉาก</a></footer>
+<noscript>เปิด JavaScript เพื่อดูภาพร่างและบรีฟแต่ละช็อต</noscript>
+<script id="story">
+const scenes = [
+ {title:"เด็กอ่านป้าย", goal:"ให้เห็นว่าเด็กหลงทาง และเสียงอ่านคำว่า Garden ทำให้หมอกถอย", shots:[
+  ["หุบเขาที่เงียบ","ภาพกว้าง · กล้องนิ่ง","valley","เด็กหยุดบนทางดิน หันมองทางที่เพิ่งเดินมาอย่างลังเล แล้วสังเกตเห็นป้ายไม้หัก","เด็ก — “ทางกลับอยู่ไหนนะ?”","ลมเบา ๆ กับเสียงฝีเท้า","ตัดเข้าป้ายตามสายตาเด็ก","เด็ก · ป้ายไม้ · หมอก"],
+  ["คำที่เหลือบนป้าย","ภาพใกล้ · ดันกล้องเข้าช้า ๆ","sign","เด็กเอียงหน้าเข้าหาป้าย ตัวอักษรค่อย ๆ อ่านได้ชัดขึ้น","เด็ก — “G… a… r… d… e… n… Garden”","ไม้ลั่นเบา ๆ แล้วเว้นจังหวะหลังคำสุดท้าย","ค้างที่ป้ายให้เห็นปฏิกิริยาของหมอก","เด็ก · คำว่า GARDEN"],
+  ["หมอกถอย","ภาพระดับป้าย · กล้องนิ่ง","recede","หมอกที่แตะขอบป้ายสะดุ้งถอย เปิดให้เห็นบ้านหลังเล็กอยู่ลึกเข้าไป","ไม่มีบทพูด","เสียงหมอกวูบเบา ๆ","ตัดไปที่ดวงตาของฟลอร่าในบ้าน","ป้ายไม้ · หมอก · บ้านหลังเล็ก"]
+ ]},
+ {title:"ฟลอร่าตื่น", goal:"ให้เด็กรู้ว่านี่คือสวนแห่งคำวิเศษ และหมอกทำให้คนลืมชื่อของสิ่งต่าง ๆ", shots:[
+  ["ดวงตาที่เปิดขึ้น","ภาพใกล้มาก · กล้องนิ่ง","eye","ฟลอร่าลืมตาในบ้านหลังเล็กเมื่อได้ยินเสียงจากป้าย","ไม่มีบทพูด","เสียงปีกเริ่มแผ่ว ๆ หลังลืมตา","ตัดตามการเคลื่อนตัวออกจากบ้าน","ฟลอร่า · ดวงตาที่เพิ่งเปิด"],
+  ["พบกันครั้งแรก","ภาพสองตัวละคร · ระดับสายตาเด็ก","meet","ฟลอร่าบินมาหยุดตรงหน้า เด็กเอนตัวถอยด้วยความตกใจ","ฟลอร่า — “เธอ… เธออ่านมันได้!”","เสียงปีกหยุดใกล้หน้าเด็ก","ประคองภาพสองคนแล้วให้ฟลอร่ามองไปทางสวน","เด็ก · ฟลอร่า"],
+  ["สวนที่ลืมคำ","ภาพข้ามไหล่เด็ก · มองออกไปในหมอก","explain","ฟลอร่าชี้ไปยังสวนร้างขณะอธิบายว่าทำไมชาวบ้านจึงจากไป","ฟลอร่า — “ที่นี่คือสวนแห่งคำวิเศษ หมอกสีเงินทำให้ทุกคนลืมชื่อของทุกอย่าง ชาวบ้านก็เลยจากไป”","ลมพัดผ่านสวนร้างใต้บทพูด","ตัดลงไปที่มือฟลอร่าเมื่อเธอแบมือ","เด็ก · ฟลอร่า · สวนร้าง"]
+ ]},
+ {title:"เมล็ดข้าวสุดท้าย", goal:"ให้เข้าใจข้อตกลงระหว่างเด็กกับฟลอร่า และคำแรกที่เด็กใช้ปลุกสวน", shots:[
+  ["คำสัญญา","ภาพใกล้ · ฝ่ามือฟลอร่า","seed","ฟลอร่าแบมือให้เห็นเมล็ดข้าวเมล็ดสุดท้าย เด็กมองเมล็ดแล้วพยักหน้า","ฟลอร่า — “นี่คือเมล็ดสุดท้าย ช่วยฉันจำคำกลับมา แล้วฉันจะพาเธอกลับบ้าน”","ลดเสียงลมให้ได้ยินคำสัญญาชัด","ตัดตามมือเด็กลงไปที่ดิน","ฝ่ามือฟลอร่า · เมล็ดข้าว"],
+  ["ปลูกคำแรก","ภาพระดับดิน · กล้องนิ่ง","plant","เด็กคุกเข่า วางเมล็ดในหลุมตื้น กลบดิน แล้วพูดคำที่ฟลอร่าบอก","ฟลอร่า — “เริ่มจากคำนี้นะ rice” · เด็ก — “rice”","เสียงมือแตะดิน เว้นครู่หนึ่งหลังเด็กพูด","ค้างที่ดินก่อนมันขยับ","เด็ก · ฟลอร่า · แปลงดิน"]
+ ]},
+ {title:"แสงพาไปต่อ", goal:"เห็นผลของคำว่า rice และทิ้งเบาะแสให้ตามต่อในตอนถัดไป", shots:[
+  ["ยอดอ่อนโผล่","ภาพใกล้ระดับดิน · เงยตามยอด","sprout","ดินขยับ ยอดข้าวแทงขึ้นมาและคลี่ใบ แสงดวงเล็กเริ่มลอยจากต้นข้าว","ไม่มีบทพูด","เสียงดินแตกเบา ๆ และเสียงใสตอนแสงปรากฏ","ตามแสงจากแปลงออกไปทางตะวันออก","ยอดข้าว · แสงสีทอง"],
+  ["อาคารเก่าทางตะวันออก","ภาพกว้าง · แพนตามแสง","house","แสงหยุดเหนืออาคารที่พังไปครึ่งหลัง เด็กกับฟลอร่ามองตาม ฟลอร่าหันมายิ้มให้เด็ก","ฟลอร่า — “เห็นไหม คำเดียวก็พอให้เริ่มได้แล้ว”","ปล่อยให้เสียงลมกลับมา คลอด้วยดนตรีเบา ๆ","ค้างที่แสงเหนืออาคารแล้วตัดจบ","เด็ก · ฟลอร่า · อาคารเก่า"]
+ ]}
+];
+</script>
+<script>
+const make = (tag, text, cls) => { const el=document.createElement(tag); if(text) el.textContent=text; if(cls) el.className=cls; return el; };
+function sketch(canvas, key) {
+ const c=canvas.getContext("2d");
+ c.strokeStyle="#242723"; c.fillStyle="#242723"; c.lineWidth=3; c.lineCap="round"; c.lineJoin="round";
+ const line=(...points)=>{ c.beginPath(); points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); };
+ const circle=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke();};
+ const oval=(x,y,rx,ry)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.stroke();};
+ const label=(s,x,y)=>{c.font="16px system-ui";c.fillText(s,x,y);};
+ const dash=(a,b)=>{c.save();c.setLineDash([7,7]);line(a,b);c.restore();};
+ const arrow=(x,y,u,v)=>{line([x,y],[u,v]);const a=Math.atan2(v-y,u-x);line([u-11*Math.cos(a-.55),v-11*Math.sin(a-.55)],[u,v],[u-11*Math.cos(a+.55),v-11*Math.sin(a+.55)]);};
+ const child=(x,y,s=1,lean=0)=>{c.save();c.translate(x,y);c.scale(s,s);circle(lean,-52,13);line([lean,-39],[0,-9]);line([-16,-23],[0,-31],[19,-24]);line([-14,15],[0,-9],[13,15]);c.restore();};
+ const fairy=(x,y,s=1)=>{c.save();c.translate(x,y);c.scale(s,s);circle(0,-17,9);line([-9,20],[0,-7],[10,20],[-9,20]);oval(-15,0,8,13);oval(15,0,8,13);c.restore();};
+ const sign=(x,y,s=1)=>{c.save();c.translate(x,y);c.scale(s,s);line([0,46],[0,12]);line([-49,-14],[43,-14],[49,-4],[41,13],[-49,13],[-49,-14]);label("GARDEN",-40,5);c.restore();};
+ const house=(x,y,s=1,ruin=false)=>{c.save();c.translate(x,y);c.scale(s,s);line([-38,10],[-38,-28],[-54,-28],[-6,-65],[48,-27],[35,-27],[35,10],[-38,10]);if(ruin)line([21,-46],[12,-29],[23,-18],[15,1]);line([-12,10],[-12,-14],[4,-14],[4,10]);c.restore();};
+ const fog=(x,y)=>{[0,16,32].forEach((d,i)=>dash([x+i*13,y+d],[x+106-i*12,y+d]));};
+ const glow=(x,y)=>{circle(x,y,8);line([x,y-19],[x,y-13]);line([x,y+13],[x,y+19]);line([x-19,y],[x-13,y]);line([x+13,y],[x+19,y]);};
+ const ground=()=>line([23,164],[150,158],[238,165],[397,155]);
+ switch(key){
+ case "valley":line([18,101],[108,51],[170,91],[269,40],[399,89]);line([25,213],[226,128],[325,213]);fog(269,93);child(117,157,.8);sign(243,120,.7);label("เด็ก",88,189);break;
+ case "sign":sign(254,91,1.8);child(78,164,1.3,17);arrow(125,94,158,94);label("เด็ก",51,201);break;
+ case "recede":ground();sign(91,111);house(282,141,.67);fog(163,70);fog(309,86);arrow(241,125,326,125);label("หมอกถอย",275,186);break;
+ case "eye":line([35,163],[35,61],[383,61],[383,163]);oval(210,111,65,29);circle(210,111,19);circle(215,107,6);label("ฟลอร่า",180,194);break;
+ case "meet":ground();child(118,141,1.15,-13);fairy(277,91,1.1);arrow(368,96,316,96);label("เด็ก",102,191);label("ฟลอร่า",250,134);break;
+ case "explain":ground();child(78,146,1.4);fairy(196,101);fog(272,76);arrow(224,112,303,126);label("เด็ก",57,191);label("ฟลอร่า",171,151);break;
+ case "seed":line([36,150],[123,140],[167,156],[248,151],[312,124],[364,132],[315,161],[252,188],[146,189],[36,176]);oval(213,113,20,9);label("เมล็ดข้าว",172,75);break;
+ case "plant":ground();circle(125,78,13);line([126,93],[105,121],[74,155],[111,153]);line([113,112],[156,138],[203,150]);oval(209,152,8,4);fairy(310,80,.86);label("เด็ก",67,189);label("ฟลอร่า",287,125);break;
+ case "sprout":ground();line([198,158],[198,98],[179,77],[159,72],[172,94],[198,104],[229,81],[247,81],[229,103],[198,110]);glow(210,51);arrow(245,56,294,43);label("ยอดข้าว",161,194);break;
+ case "house":ground();child(69,149,.6);fairy(110,107,.62);house(310,149,1,true);glow(306,60);arrow(159,89,253,70);label("เด็กกับฟลอร่า",28,195);label("อาคารเก่า",275,193);break;
+ }
+}
+for(const [i,scene] of scenes.entries()){
+ const id="scene-"+(i+1), section=make("section"); section.id=id;
+ const link=make("a",(i+1)+". "+scene.title); link.href="#"+id;
+ const item=make("li"); item.append(link); document.querySelector("#nav").append(item);
+ section.append(make("h2","ฉาก "+(i+1)+" · "+scene.title),make("p",scene.goal,"intro"));
+ const cards=make("div",null,"shots");
+ for(const [j,[title,camera,key,action,dialogue,sound,next,subject]] of scene.shots.entries()){
+  const card=make("article");card.id="shot-"+(i+1)+"-"+(j+1);
+  const heading=make("div",null,"shot-label");
+  heading.append(make("p","ช็อต "+(i+1)+"."+String(j+1).padStart(2,"0")),make("h3",title));
+  const fig=make("figure"), cv=make("canvas");cv.width=420;cv.height=220;cv.setAttribute("role","img");cv.setAttribute("aria-label",subject+" — "+action);fig.append(cv,make("figcaption",subject));
+  const dl=make("dl");for(const [label,value] of [["มุมกล้อง",camera],["การกระทำ",action],["บทพูด",dialogue],["เสียง",sound],["ต่อไป",next]]) dl.append(make("dt",label),make("dd",value,label==="บทพูด"?"line":null));
+  card.append(heading,fig,dl);cards.append(card);sketch(cv,key);
+ }
+ section.append(cards);document.querySelector("#scenes").append(section);
+}
+function updateNav(){
+ const target=document.getElementById(location.hash.slice(1));
+ const scene=target?.closest("section");
+ for(const a of document.querySelectorAll("nav a")) scene && a.hash==="#"+scene.id ? a.setAttribute("aria-current","location") : a.removeAttribute("aria-current");
+}
+addEventListener("hashchange",updateNav); updateNav();
+if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>
