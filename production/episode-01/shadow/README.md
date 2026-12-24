@@ -3,10 +3,10 @@
 Source for a silent, non-graphic eight-second fantasy test: 1280x720, 24 fps, 192 frames.
 Rendered files go to `out/`, which git ignores.
 
-**Verification:** Codex tested and inspected the first cut. The suspense retime below has not yet been
-run or rendered: its poses were worked out by hand from the source. Run the steps below before using it.
-The Shadow Farmer remains a three-quarter-view cut-out, so the side camera does not show a fully
-rotated profile.
+**Verification:** Codex ran all 13 motion tests after both implementation rounds and inspected
+the rendered near-miss and flash frames. Round 2 widened the side-shot margin and reduced the
+full-frame flash wash after the first render review. The source renders silently; sound effects
+were mixed into the separate delivered preview.
 
 ## Run
 
